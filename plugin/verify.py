@@ -51,8 +51,10 @@ def main():
     run(*WIN, "host_test.c", "audio.c", "stroke.c", "-ldsound", "-luser32", "-lgdi32", "-o", "../build/host_test.exe")
     if os.name == "nt" or os.environ.get("WINE"):
         runner = [] if os.name == "nt" else [os.environ["WINE"]]
+        # Windows resolves the executable before applying the child's cwd.
+        host = (BUILD / "host_test.exe").resolve() if os.name == "nt" else "host_test.exe"
         for args in (["audio"], []):
-            subprocess.run([*runner, "host_test.exe", *args], cwd=BUILD, check=True, timeout=120)
+            subprocess.run([*runner, host, *args], cwd=BUILD, check=True, timeout=120)
     else:
         print("SKIPPED Windows test host (run build/host_test.exe from build)")
     archive = BUILD / "StrokeSound-Windows-x64.zip"

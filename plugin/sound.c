@@ -172,7 +172,10 @@ static INT_PTR CALLBACK settings(HWND dialog, UINT msg, WPARAM wp, LPARAM lp) {
 
 int configure(Session **state) {
     Session *old = *state;
-    HWND owner = GetForegroundWindow();
+    // A menu command belongs to its GUI thread even if Windows denied a
+    // foreground request. Playback still requires actual foreground focus.
+    HWND owner = GetActiveWindow();
+    if (!owner) owner = GetForegroundWindow();
     DWORD pid = 0;
     GetWindowThreadProcessId(owner, &pid);
     if (pid != GetCurrentProcessId()) return -1;

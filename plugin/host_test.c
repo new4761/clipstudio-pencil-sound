@@ -79,8 +79,12 @@ static void CALLBACK drive(HWND unused, UINT msg, UINT_PTR timer, DWORD ticks) {
     if (!GetDlgItem(w, BROWSE)) {
         GetDlgItemTextW(w, 0xffff, text, ARRAYSIZE(text));
         fwprintf(stderr, L"Message in stage %d: %ls\n", stage, text);
-        CHECK(stage == 3);
-        click(w,IDOK);
+        wchar_t cls[32];
+        CHECK(GetClassNameW(w, cls, ARRAYSIZE(cls)) && !wcscmp(cls,L"#32770"));
+        CHECK(stage == 3 && GetWindow(w,GW_OWNER) == panel);
+        CHECK(!wcscmp(text,L"Enter a volume from 1 to 100."));
+        ++stage;
+        CHECK(PostMessageW(w, WM_CLOSE, 0, 0));
         return;
     }
     panel = w;

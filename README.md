@@ -6,9 +6,10 @@ when you lift or pause, and leaves the document's pixels alone. The audio
 and input code run in the plugin. No Python, console, driver changes or
 separate playback app are required to use the compiled file.
 
-**Host check pending.** A test harness can load the module and drive its
-settings under Wine. Actual Paint loading, document history, audible output
-and tablet behavior have not been verified. Test on a disposable document.
+**Host check pending.** A test host loaded the module and exercised its
+settings on Windows and under Wine. It verified playback with simulated
+strokes. Actual Paint loading, document history, audible output and tablet
+behavior have not been verified. Test on a disposable document.
 
 ## Install and try it
 
